@@ -1,5 +1,6 @@
-.vercel/
 inline-check.js
 *.log
 .DS_Store
 Thumbs.db
+
+.vercel/
