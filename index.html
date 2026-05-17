@@ -1,0 +1,2568 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Beleza Canina | Pet Shop e Consultorio Veterinario em Itapipoca</title>
+    <meta
+      name="description"
+      content="Beleza Canina Pet Shop e Consultorio Veterinario em Itapipoca. Banho, tosa, hidratacao, vacinas, consultas, exames, ultrassonografia, cirurgias, odontologia veterinaria, racoes e acessorios."
+    />
+    <meta name="theme-color" content="#0b0b08" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --black: #080807;
+        --ink: #161510;
+        --ink-2: #28251d;
+        --yellow: #f7c600;
+        --yellow-2: #ffd84d;
+        --yellow-3: #d5a600;
+        --paper: #fffdf7;
+        --warm: #f6f0e4;
+        --soft: #faf6ec;
+        --white: #ffffff;
+        --muted: #6f6a5f;
+        --line: rgba(22, 21, 16, 0.12);
+        --dark-line: rgba(255, 255, 255, 0.14);
+        --shadow-soft: 0 18px 48px rgba(8, 8, 7, 0.11);
+        --shadow-deep: 0 28px 84px rgba(8, 8, 7, 0.28);
+        --radius: 8px;
+        --max: 1180px;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+        letter-spacing: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: "Manrope", Arial, sans-serif;
+        line-height: 1.65;
+        overflow-x: hidden;
+      }
+
+      body.is-menu-open {
+        overflow: hidden;
+      }
+
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      .container {
+        width: min(var(--max), calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 100;
+        padding: 10px 14px;
+        color: var(--black);
+        background: var(--yellow);
+        border-radius: var(--radius);
+        transform: translateY(-150%);
+        transition: transform 180ms ease;
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .site-header {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 50;
+        background: rgba(255, 253, 247, 0.86);
+        border-bottom: 1px solid rgba(8, 8, 7, 0.08);
+        box-shadow: 0 18px 54px rgba(8, 8, 7, 0.1);
+        backdrop-filter: blur(26px) saturate(1.35);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 82px;
+        gap: 22px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 13px;
+        min-width: 0;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 64px;
+        height: 64px;
+        place-items: center;
+        overflow: hidden;
+        background: var(--white);
+        border: 1px solid rgba(8, 8, 7, 0.08);
+        border-radius: var(--radius);
+        box-shadow: 0 12px 30px rgba(8, 8, 7, 0.12);
+      }
+
+      .brand-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .brand-name {
+        display: grid;
+        line-height: 1;
+      }
+
+      .brand-name small {
+        color: var(--yellow-3);
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .brand-name strong {
+        color: var(--black);
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.52rem;
+        line-height: 1;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .nav-links a {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        min-height: 42px;
+        padding: 10px 14px;
+        color: #403c33;
+        border-radius: var(--radius);
+        font-size: 0.92rem;
+        font-weight: 800;
+        transition: color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible,
+      .nav-links a.is-active {
+        color: var(--black);
+        background: rgba(247, 198, 0, 0.16);
+        box-shadow: inset 0 0 0 1px rgba(247, 198, 0, 0.24);
+      }
+
+      .nav-links a::after {
+        position: absolute;
+        left: 50%;
+        bottom: 6px;
+        width: 18px;
+        height: 2px;
+        background: var(--yellow);
+        border-radius: 999px;
+        content: "";
+        opacity: 0;
+        transform: translateX(-50%);
+        transition: opacity 180ms ease;
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a:focus-visible::after,
+      .nav-links a.is-active::after {
+        opacity: 1;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .social-button,
+      .menu-toggle {
+        display: inline-grid;
+        width: 46px;
+        height: 46px;
+        place-items: center;
+        color: var(--black);
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(8, 8, 7, 0.08);
+        border-radius: var(--radius);
+        box-shadow: 0 12px 30px rgba(8, 8, 7, 0.1);
+        transition: transform 180ms var(--ease), background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+      }
+
+      .social-button svg {
+        width: 27px;
+        height: 27px;
+      }
+
+      .social-button:hover,
+      .social-button:focus-visible {
+        transform: translateY(-2px);
+        background: var(--white);
+        border-color: rgba(8, 8, 7, 0.12);
+      }
+
+      .menu-toggle:hover,
+      .menu-toggle:focus-visible {
+        transform: translateY(-2px);
+        background: var(--yellow);
+        border-color: var(--yellow);
+      }
+
+      .instagram-button {
+        box-shadow: 0 14px 34px rgba(214, 36, 159, 0.16);
+      }
+
+      .facebook-button {
+        box-shadow: 0 14px 34px rgba(24, 119, 242, 0.14);
+      }
+
+      .menu-toggle {
+        display: none;
+        border: 0;
+        cursor: pointer;
+      }
+
+      .menu-toggle span,
+      .menu-toggle span::before,
+      .menu-toggle span::after {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: currentColor;
+        border-radius: 999px;
+        content: "";
+      }
+
+      .menu-toggle span {
+        position: relative;
+      }
+
+      .menu-toggle span::before {
+        position: absolute;
+        top: -7px;
+      }
+
+      .menu-toggle span::after {
+        position: absolute;
+        top: 7px;
+      }
+
+      .btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 50px;
+        padding: 13px 20px;
+        border: 0;
+        border-radius: var(--radius);
+        cursor: pointer;
+        font-weight: 900;
+        line-height: 1;
+        isolation: isolate;
+        overflow: hidden;
+        transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), background 220ms ease, color 220ms ease;
+      }
+
+      .btn:hover,
+      .btn:focus-visible {
+        transform: translateY(-2px);
+      }
+
+      .btn-yellow {
+        color: var(--black);
+        background: linear-gradient(135deg, var(--yellow), var(--yellow-2));
+        border: 1px solid rgba(255, 216, 77, 0.72);
+        box-shadow: 0 17px 38px rgba(247, 198, 0, 0.31), inset 0 1px 0 rgba(255, 255, 255, 0.46);
+      }
+
+      .btn-yellow:hover,
+      .btn-yellow:focus-visible {
+        box-shadow: 0 22px 46px rgba(247, 198, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.52);
+      }
+
+      .btn-dark {
+        color: var(--white);
+        background: var(--black);
+        box-shadow: 0 15px 34px rgba(8, 8, 7, 0.22);
+      }
+
+      .btn-light {
+        color: var(--black);
+        background: var(--white);
+        box-shadow: inset 0 0 0 1px rgba(8, 8, 7, 0.11);
+      }
+
+      .section {
+        padding: 104px 0;
+      }
+
+      .section-soft {
+        background: var(--soft);
+      }
+
+      .section-dark {
+        color: var(--white);
+        background: var(--black);
+      }
+
+      .section-heading {
+        width: min(760px, 100%);
+        margin-bottom: 44px;
+      }
+
+      .section-heading.center {
+        margin-inline: auto;
+        text-align: center;
+      }
+
+      .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 12px;
+        color: var(--yellow-3);
+        font-size: 0.78rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .section-label::before {
+        width: 22px;
+        height: 2px;
+        background: currentColor;
+        border-radius: 999px;
+        content: "";
+      }
+
+      .section-dark .section-label {
+        color: var(--yellow);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: inherit;
+        font-family: "Playfair Display", Georgia, serif;
+        line-height: 1.08;
+      }
+
+      h1 {
+        max-width: 720px;
+        margin-bottom: 22px;
+        font-size: clamp(3.3rem, 7vw, 6.8rem);
+      }
+
+      h2 {
+        margin-bottom: 18px;
+        font-size: clamp(2.2rem, 4vw, 4.2rem);
+      }
+
+      h3 {
+        margin-bottom: 12px;
+        font-size: clamp(1.35rem, 2vw, 1.8rem);
+      }
+
+      p {
+        color: var(--muted);
+      }
+
+      .section-dark p {
+        color: rgba(255, 255, 255, 0.74);
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        min-height: 94vh;
+        overflow: hidden;
+        color: var(--white);
+        background: var(--black);
+        isolation: isolate;
+      }
+
+      .hero::after {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          linear-gradient(90deg, rgba(8, 8, 7, 0.93), rgba(8, 8, 7, 0.68) 47%, rgba(8, 8, 7, 0.34) 100%),
+          linear-gradient(180deg, rgba(8, 8, 7, 0.08), rgba(8, 8, 7, 0.92)),
+          linear-gradient(135deg, rgba(247, 198, 0, 0.2), rgba(8, 8, 7, 0) 42%);
+        content: "";
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center right;
+        filter: saturate(1.03) contrast(1.04);
+      }
+
+      .hero-inner {
+        display: grid;
+        align-items: center;
+        min-height: 94vh;
+        padding: 132px 0 92px;
+      }
+
+      .hero-copy {
+        width: min(730px, 100%);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+        color: var(--yellow);
+        font-size: 0.86rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 34px;
+        height: 2px;
+        background: currentColor;
+        border-radius: 999px;
+        content: "";
+      }
+
+      .hero-text {
+        max-width: 640px;
+        margin-bottom: 30px;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: clamp(1.05rem, 2vw, 1.28rem);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 38px;
+      }
+
+      .hero-proof {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .proof-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        color: rgba(255, 255, 255, 0.88);
+        background: rgba(255, 255, 255, 0.11);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: var(--radius);
+        backdrop-filter: blur(18px);
+      }
+
+      .proof-pill strong {
+        color: var(--yellow);
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        margin-top: -36px;
+        overflow: hidden;
+        background: rgba(8, 8, 7, 0.1);
+        border: 1px solid rgba(8, 8, 7, 0.08);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .hero-stat {
+        min-height: 114px;
+        padding: 24px;
+        background: rgba(255, 253, 247, 0.94);
+      }
+
+      .hero-stat strong {
+        display: block;
+        color: var(--black);
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(1.9rem, 3vw, 2.55rem);
+        line-height: 1;
+      }
+
+      .hero-stat span {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 0.94rem;
+        font-weight: 700;
+      }
+
+      .quick-shop {
+        padding: 96px 0 104px;
+        background: var(--paper);
+      }
+
+      .quick-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .quick-card {
+        position: relative;
+        display: grid;
+        min-height: 255px;
+        overflow: hidden;
+        color: var(--white);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0)),
+          var(--black);
+        border: 1px solid rgba(8, 8, 7, 0.08);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-soft);
+        cursor: pointer;
+        text-align: left;
+        transition: transform 260ms var(--ease), box-shadow 260ms var(--ease);
+      }
+
+      .quick-card::after {
+        position: absolute;
+        inset: auto 18px 0;
+        height: 3px;
+        background: var(--yellow);
+        border-radius: 999px 999px 0 0;
+        content: "";
+        opacity: 0.78;
+      }
+
+      .quick-card:hover,
+      .quick-card:focus-visible {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-deep);
+      }
+
+      .quick-visual {
+        min-height: 140px;
+        background:
+          linear-gradient(135deg, rgba(247, 198, 0, 0.98), rgba(255, 216, 77, 0.74)),
+          linear-gradient(45deg, rgba(8, 8, 7, 0.08) 25%, transparent 25%, transparent 50%, rgba(8, 8, 7, 0.08) 50%, rgba(8, 8, 7, 0.08) 75%, transparent 75%),
+          var(--black);
+        background-size: auto, 18px 18px, auto;
+        display: grid;
+        place-items: center;
+      }
+
+      .quick-visual svg {
+        width: 58px;
+        height: 58px;
+        color: var(--black);
+      }
+
+      .quick-body {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px;
+      }
+
+      .quick-body small {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--yellow);
+        font-size: 0.76rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .quick-body strong {
+        display: block;
+        color: var(--white);
+        font-size: 1.08rem;
+        line-height: 1.2;
+      }
+
+      .quick-arrow {
+        display: inline-grid;
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        color: var(--black);
+        background: var(--yellow);
+        border-radius: var(--radius);
+      }
+
+      .services-layout {
+        display: grid;
+        grid-template-columns: minmax(260px, 0.58fr) minmax(0, 1.42fr);
+        gap: 28px;
+        align-items: center;
+      }
+
+      .services-media {
+        position: sticky;
+        top: 112px;
+        width: min(100%, 340px);
+        justify-self: start;
+        overflow: hidden;
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .service-image-button {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        padding: 10px;
+        overflow: hidden;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(250, 246, 236, 0.96)),
+          var(--white);
+        border: 0;
+        cursor: zoom-in;
+      }
+
+      .services-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        transition: filter 240ms var(--ease);
+      }
+
+      .service-image-button:hover img,
+      .service-image-button:focus-visible img {
+        filter: saturate(1.08) contrast(1.04);
+      }
+
+      .image-zoom-label {
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        color: var(--black);
+        background: var(--yellow);
+        border-radius: var(--radius);
+        box-shadow: 0 14px 34px rgba(8, 8, 7, 0.22);
+        font-size: 0.84rem;
+        font-weight: 900;
+      }
+
+      .services-media figcaption {
+        padding: 14px 16px;
+        color: var(--muted);
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .service-card,
+      .feature-card,
+      .contact-card,
+      .hour-card,
+      .testimonial-card,
+      .brand-logo {
+        border-radius: var(--radius);
+      }
+
+      .service-card {
+        min-height: 208px;
+        padding: 24px;
+        background: var(--white);
+        border: 1px solid var(--line);
+        box-shadow: 0 12px 32px rgba(8, 8, 7, 0.06);
+        transition: transform 240ms var(--ease), box-shadow 240ms var(--ease), border-color 240ms ease;
+      }
+
+      .service-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(247, 198, 0, 0.45);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .service-icon,
+      .feature-icon,
+      .contact-icon {
+        display: grid;
+        width: 46px;
+        height: 46px;
+        margin-bottom: 18px;
+        place-items: center;
+        color: var(--black);
+        background: var(--yellow);
+        border-radius: var(--radius);
+      }
+
+      .service-card h3 {
+        font-size: 1.32rem;
+      }
+
+      .service-card p {
+        margin-bottom: 0;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 38px;
+        padding: 8px 13px;
+        color: var(--ink);
+        background: rgba(247, 198, 0, 0.14);
+        border: 1px solid rgba(247, 198, 0, 0.22);
+        border-radius: var(--radius);
+        font-size: 0.9rem;
+        font-weight: 800;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 0.94fr 1.06fr;
+        gap: 52px;
+        align-items: center;
+      }
+
+      .about-image {
+        position: relative;
+        overflow: hidden;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(246, 240, 228, 0.92)),
+          var(--warm);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .about-image img {
+        width: 100%;
+        max-height: 680px;
+        padding: 22px;
+        object-fit: contain;
+        object-position: center;
+      }
+
+      .about-badge {
+        position: absolute;
+        right: 18px;
+        bottom: 18px;
+        width: min(220px, calc(100% - 36px));
+        padding: 18px;
+        color: var(--black);
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(8, 8, 7, 0.08);
+        border-radius: var(--radius);
+        box-shadow: 0 18px 40px rgba(8, 8, 7, 0.16);
+      }
+
+      .about-badge strong {
+        display: block;
+        margin-bottom: 4px;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.45rem;
+        line-height: 1.05;
+      }
+
+      .about-badge span {
+        color: var(--muted);
+        font-size: 0.88rem;
+        font-weight: 800;
+      }
+
+      .gold-rule {
+        width: 66px;
+        height: 3px;
+        margin: 8px 0 24px;
+        background: var(--yellow);
+        border-radius: 999px;
+      }
+
+      .about-content > p {
+        max-width: 680px;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .feature-card {
+        padding: 20px;
+        background: var(--white);
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 28px rgba(8, 8, 7, 0.05);
+      }
+
+      .feature-card h3 {
+        margin-bottom: 6px;
+        font-size: 1.12rem;
+      }
+
+      .feature-card p {
+        margin-bottom: 0;
+        font-size: 0.95rem;
+      }
+
+      .testimonials {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .testimonial-viewport {
+        overflow: hidden;
+      }
+
+      .testimonial-track {
+        display: flex;
+        gap: 18px;
+        will-change: transform;
+      }
+
+      .testimonial-card {
+        flex: 0 0 calc((100% - 36px) / 3);
+        min-height: 302px;
+        padding: 28px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--dark-line);
+        box-shadow: 0 20px 58px rgba(0, 0, 0, 0.22);
+      }
+
+      .stars {
+        margin-bottom: 16px;
+        color: var(--yellow);
+        font-size: 1rem;
+      }
+
+      blockquote {
+        margin: 0 0 24px;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.04rem;
+        line-height: 1.65;
+      }
+
+      .person {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: auto;
+      }
+
+      .avatar {
+        display: inline-grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        color: var(--black);
+        background: var(--yellow);
+        border-radius: 50%;
+        font-weight: 900;
+      }
+
+      .person strong,
+      .person span span {
+        display: block;
+      }
+
+      .person strong {
+        color: var(--white);
+      }
+
+      .person span span {
+        color: rgba(255, 255, 255, 0.58);
+        font-size: 0.84rem;
+      }
+
+      .carousel-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .arrow-button {
+        display: inline-grid;
+        width: 46px;
+        height: 46px;
+        place-items: center;
+        color: var(--white);
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--dark-line);
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: transform 180ms var(--ease), background 180ms ease;
+      }
+
+      .arrow-button:hover,
+      .arrow-button:focus-visible {
+        transform: translateY(-2px);
+        color: var(--black);
+        background: var(--yellow);
+      }
+
+      .dots {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        background: rgba(255, 255, 255, 0.28);
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: width 180ms ease, background 180ms ease;
+      }
+
+      .dot.is-active {
+        width: 24px;
+        background: var(--yellow);
+      }
+
+      .hours-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 52px;
+      }
+
+      .hour-card {
+        padding: 16px;
+        color: rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid var(--dark-line);
+        font-weight: 800;
+      }
+
+      .hour-card span {
+        display: block;
+        margin-top: 3px;
+        color: var(--white);
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 44px;
+        align-items: start;
+      }
+
+      .contact-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .contact-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px;
+        background: var(--white);
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 26px rgba(8, 8, 7, 0.05);
+      }
+
+      .contact-card strong,
+      .contact-card a,
+      .contact-card span span {
+        display: block;
+      }
+
+      .contact-card a,
+      .contact-card span span {
+        color: var(--muted);
+        font-size: 0.95rem;
+        font-weight: 700;
+      }
+
+      .form-card {
+        padding: 30px;
+        background: var(--black);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-deep);
+      }
+
+      .form-card h3 {
+        color: var(--white);
+      }
+
+      .form-card p {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      form {
+        display: grid;
+        gap: 14px;
+      }
+
+      .field {
+        display: grid;
+        gap: 7px;
+      }
+
+      label {
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 0.88rem;
+        font-weight: 800;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        color: var(--white);
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: var(--radius);
+        outline: none;
+        padding: 13px 14px;
+        transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: var(--yellow);
+        box-shadow: 0 0 0 4px rgba(247, 198, 0, 0.16);
+      }
+
+      select option {
+        color: var(--black);
+      }
+
+      textarea {
+        min-height: 112px;
+        resize: vertical;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .map-section {
+        padding-top: 0;
+        background: var(--soft);
+      }
+
+      .map-wrap {
+        overflow: hidden;
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .map-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 24px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .map-header h2 {
+        margin-bottom: 6px;
+        font-size: clamp(1.9rem, 3vw, 3.2rem);
+      }
+
+      .map-header p {
+        margin-bottom: 0;
+      }
+
+      .map {
+        width: 100%;
+        height: 430px;
+        border: 0;
+      }
+
+      .brands {
+        padding: 92px 0;
+        overflow: hidden;
+        background: var(--paper);
+      }
+
+      .brands-heading {
+        width: min(var(--max), calc(100% - 40px));
+        margin: 0 auto 32px;
+      }
+
+      .brand-marquee {
+        display: grid;
+        gap: 16px;
+      }
+
+      .brand-track {
+        display: flex;
+        width: max-content;
+        gap: 16px;
+        animation: marquee 34s linear infinite;
+      }
+
+      .brand-track.reverse {
+        animation-direction: reverse;
+        animation-duration: 42s;
+      }
+
+      .brand-marquee:hover .brand-track {
+        animation-play-state: paused;
+      }
+
+      .brand-logo {
+        display: grid;
+        min-width: 210px;
+        min-height: 96px;
+        place-items: center;
+        padding: 18px;
+        color: var(--black);
+        background: var(--white);
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 26px rgba(8, 8, 7, 0.05);
+        text-align: center;
+      }
+
+      .brand-logo strong {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.34rem;
+      }
+
+      .brand-logo span {
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(calc(-50% - 8px));
+        }
+      }
+
+      .creator {
+        padding: 28px 0;
+        color: rgba(255, 255, 255, 0.74);
+        background: var(--black);
+        border-bottom: 1px solid var(--dark-line);
+      }
+
+      .creator-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .creator strong {
+        color: var(--yellow);
+      }
+
+      .footer {
+        padding: 42px 0;
+        color: rgba(255, 255, 255, 0.7);
+        background: var(--black);
+      }
+
+      .footer-grid {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .footer strong {
+        color: var(--white);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        font-weight: 800;
+      }
+
+      .footer-links a:hover {
+        color: var(--yellow);
+      }
+
+      .back-top {
+        position: fixed;
+        right: 22px;
+        bottom: 114px;
+        z-index: 45;
+        display: inline-grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        color: var(--black);
+        background: var(--yellow);
+        border-radius: var(--radius);
+        box-shadow: 0 16px 38px rgba(8, 8, 7, 0.22);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(14px);
+        transition: opacity 220ms ease, transform 220ms var(--ease);
+      }
+
+      .back-top.is-visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .wa-popup {
+        position: fixed;
+        right: 22px;
+        bottom: 104px;
+        z-index: 60;
+        width: min(330px, calc(100vw - 44px));
+        padding: 18px;
+        color: var(--black);
+        background: var(--white);
+        border: 1px solid rgba(8, 8, 7, 0.09);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-deep);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(18px);
+        transition: opacity 260ms var(--ease), transform 260ms var(--ease);
+      }
+
+      .wa-popup.is-visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .wa-popup-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .wa-agent {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .wa-agent-icon {
+        display: inline-grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        color: #075e54;
+        background: rgba(7, 94, 84, 0.1);
+        border-radius: 50%;
+      }
+
+      .wa-agent strong,
+      .wa-agent span span {
+        display: block;
+      }
+
+      .wa-agent span span {
+        color: var(--muted);
+        font-size: 0.84rem;
+        font-weight: 800;
+      }
+
+      .wa-close {
+        display: inline-grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        color: var(--black);
+        background: var(--soft);
+        border: 0;
+        border-radius: var(--radius);
+        cursor: pointer;
+        font-size: 1.4rem;
+        line-height: 1;
+      }
+
+      .wa-popup p {
+        margin: 16px 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .wa-popup a {
+        display: inline-flex;
+        width: 100%;
+        justify-content: center;
+        padding: 12px 14px;
+        color: var(--black);
+        background: var(--yellow);
+        border-radius: var(--radius);
+        font-weight: 900;
+      }
+
+      .wa-float {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 55;
+        display: inline-grid;
+        width: 70px;
+        height: 70px;
+        place-items: center;
+        color: var(--white);
+        background: linear-gradient(135deg, #25d366, #0f8f56);
+        border: 3px solid var(--white);
+        border-radius: 50%;
+        box-shadow: 0 18px 42px rgba(24, 179, 99, 0.36), 0 10px 24px rgba(8, 8, 7, 0.2);
+        transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+      }
+
+      .wa-float svg {
+        width: 38px;
+        height: 38px;
+      }
+
+      .wa-float::before {
+        position: absolute;
+        inset: -8px;
+        border: 1px solid rgba(37, 211, 102, 0.48);
+        border-radius: 50%;
+        content: "";
+        animation: waPulse 2.4s var(--ease) infinite;
+      }
+
+      .wa-float::after {
+        position: absolute;
+        right: 82px;
+        padding: 8px 10px;
+        color: var(--black);
+        background: var(--white);
+        border: 1px solid rgba(8, 8, 7, 0.08);
+        border-radius: var(--radius);
+        box-shadow: 0 14px 32px rgba(8, 8, 7, 0.16);
+        content: "WhatsApp";
+        font-size: 0.82rem;
+        font-weight: 900;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(6px);
+        transition: opacity 180ms ease, transform 180ms var(--ease);
+      }
+
+      .wa-float:hover,
+      .wa-float:focus-visible {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 22px 50px rgba(24, 179, 99, 0.42);
+      }
+
+      .wa-float:hover::after,
+      .wa-float:focus-visible::after {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .wa-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        display: grid;
+        width: 22px;
+        height: 22px;
+        place-items: center;
+        color: var(--black);
+        background: var(--yellow);
+        border: 2px solid var(--white);
+        border-radius: 50%;
+        font-size: 0.75rem;
+        font-weight: 900;
+      }
+
+      .image-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        display: grid;
+        place-items: center;
+        padding: 26px;
+        background: rgba(8, 8, 7, 0.82);
+        opacity: 0;
+        pointer-events: none;
+        backdrop-filter: blur(14px);
+        transition: opacity 220ms ease;
+      }
+
+      .image-lightbox.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .image-lightbox img {
+        width: min(760px, 92vw);
+        max-height: 84vh;
+        object-fit: contain;
+        background: var(--white);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: var(--radius);
+        box-shadow: 0 32px 96px rgba(0, 0, 0, 0.46);
+      }
+
+      .image-lightbox-close {
+        position: fixed;
+        top: 22px;
+        right: 22px;
+        display: inline-grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        color: var(--black);
+        background: var(--yellow);
+        border: 0;
+        border-radius: var(--radius);
+        cursor: pointer;
+        font-size: 1.45rem;
+        line-height: 1;
+      }
+
+      @keyframes waPulse {
+        from {
+          opacity: 0.8;
+          transform: scale(0.92);
+        }
+        to {
+          opacity: 0;
+          transform: scale(1.2);
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+        transition: opacity 650ms var(--ease), transform 650ms var(--ease);
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 1ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 1ms !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (max-width: 1080px) {
+        .nav-links {
+          position: fixed;
+          top: 82px;
+          right: 20px;
+          left: 20px;
+          display: grid;
+          padding: 14px;
+          background: rgba(255, 253, 247, 0.98);
+          border: 1px solid rgba(8, 8, 7, 0.1);
+          border-radius: var(--radius);
+          box-shadow: var(--shadow-deep);
+          opacity: 0;
+          pointer-events: none;
+          transform: translateY(10px);
+          transition: opacity 220ms ease, transform 220ms var(--ease);
+        }
+
+        .nav-links.is-open {
+          opacity: 1;
+          pointer-events: auto;
+          transform: translateY(0);
+        }
+
+        .nav-links a {
+          justify-content: center;
+        }
+
+        .menu-toggle {
+          display: inline-grid;
+        }
+
+        .quick-grid,
+        .hero-stats,
+        .hours-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .services-layout,
+        .about-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .services-media {
+          position: static;
+          width: min(100%, 340px);
+          justify-self: center;
+        }
+
+        .testimonial-card {
+          flex-basis: calc((100% - 18px) / 2);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .container {
+          width: min(100% - 28px, var(--max));
+        }
+
+        .brand-name strong {
+          font-size: 1.04rem;
+        }
+
+        .brand-name small {
+          display: none;
+        }
+
+        .brand {
+          gap: 8px;
+        }
+
+        .brand-mark {
+          width: 52px;
+          height: 52px;
+        }
+
+        .nav {
+          min-height: 74px;
+          gap: 12px;
+        }
+
+        .nav-actions {
+          gap: 7px;
+        }
+
+        .social-button,
+        .menu-toggle {
+          width: 40px;
+          height: 40px;
+        }
+
+        .nav-actions .btn {
+          display: none;
+        }
+
+        .section,
+        .quick-shop,
+        .brands {
+          padding: 72px 0;
+        }
+
+        .hero-inner {
+          padding: 116px 0 70px;
+        }
+
+        .hero::after {
+          background:
+            linear-gradient(90deg, rgba(8, 8, 7, 0.9), rgba(8, 8, 7, 0.68)),
+            linear-gradient(180deg, rgba(8, 8, 7, 0.2), rgba(8, 8, 7, 0.9));
+        }
+
+        .hero-bg {
+          object-position: 58% center;
+        }
+
+        .hero-actions,
+        .map-header,
+        .creator-inner,
+        .footer-grid {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .hero-actions .btn,
+        .map-header .btn,
+        .form-card .btn {
+          width: 100%;
+        }
+
+        .hero-stats,
+        .quick-grid,
+        .service-grid,
+        .feature-grid,
+        .hours-grid,
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .quick-card {
+          min-height: 210px;
+        }
+
+        .about-image img {
+          max-height: none;
+          padding: 14px;
+        }
+
+        .testimonial-card {
+          flex-basis: 100%;
+        }
+
+        .form-card {
+          padding: 22px;
+        }
+
+        .map {
+          height: 360px;
+        }
+
+        .wa-popup {
+          right: 14px;
+          bottom: 88px;
+          width: min(330px, calc(100vw - 28px));
+        }
+
+        .wa-float {
+          right: 14px;
+          bottom: 14px;
+        }
+
+        .wa-float::after {
+          display: none;
+        }
+
+        .back-top {
+          right: 14px;
+          bottom: 98px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VeterinaryCare",
+        "name": "Beleza Canina Pet Shop e Consultorio Veterinario",
+        "image": "assets/images/logo-4k.png",
+        "telephone": "+55 88 99958-5031",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Jose do Patrocinio, 391 - Boa Vista",
+          "addressLocality": "Itapipoca",
+          "addressRegion": "CE",
+          "postalCode": "62508-360",
+          "addressCountry": "BR"
+        },
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "15:00" }
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "reviewCount": "1"
+        }
+      }
+    </script>
+
+    <a class="skip-link" href="#conteudo">Pular para o conteudo</a>
+
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="#inicio" aria-label="Beleza Canina">
+          <span class="brand-mark"><img src="assets/images/logo-4k.png" width="1254" height="1254" alt="" /></span>
+          <span class="brand-name">
+            <small>Pet Shop e Consultorio</small>
+            <strong>Beleza Canina</strong>
+          </span>
+        </a>
+
+        <nav class="nav-links" data-nav aria-label="Navegacao principal">
+          <a href="#inicio" class="is-active">Inicio</a>
+          <a href="#servicos">Servicos</a>
+          <a href="#sobre">Sobre nos</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="social-button instagram-button" href="https://www.instagram.com/beleza_canina/" target="_blank" rel="noopener" aria-label="Instagram da Beleza Canina">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <defs>
+                <radialGradient id="igGlow" cx="30%" cy="107%" r="112%">
+                  <stop offset="0%" stop-color="#fdf497" />
+                  <stop offset="24%" stop-color="#fdf497" />
+                  <stop offset="45%" stop-color="#fd5949" />
+                  <stop offset="60%" stop-color="#d6249f" />
+                  <stop offset="90%" stop-color="#285aeb" />
+                </radialGradient>
+              </defs>
+              <rect width="32" height="32" rx="9" fill="url(#igGlow)" />
+              <path fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35" d="M11.2 7.8h9.6a3.4 3.4 0 0 1 3.4 3.4v9.6a3.4 3.4 0 0 1-3.4 3.4h-9.6a3.4 3.4 0 0 1-3.4-3.4v-9.6a3.4 3.4 0 0 1 3.4-3.4Z" />
+              <circle cx="16" cy="16" r="4.2" fill="none" stroke="#fff" stroke-width="2.35" />
+              <circle cx="21.15" cy="10.85" r="1.35" fill="#fff" />
+            </svg>
+          </a>
+          <a class="social-button facebook-button" href="https://www.facebook.com/BelezaaCaninaa/?locale=pt_BR" target="_blank" rel="noopener" aria-label="Facebook da Beleza Canina">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="16" fill="#1877f2" />
+              <path fill="#fff" d="M18.1 26.2v-8.9h3l.45-3.45H18.1v-2.2c0-1 .28-1.68 1.72-1.68h1.84V6.88A24.7 24.7 0 0 0 18.98 6c-2.66 0-4.48 1.62-4.48 4.6v3.25h-3.02v3.45h3.02v8.9h3.6Z" />
+            </svg>
+          </a>
+          <a class="btn btn-yellow" href="#contato">
+            Agendar
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2Zm12 8H5v10h14V10ZM5 8h14V6H5v2Z" />
+            </svg>
+          </a>
+          <button class="menu-toggle" type="button" data-menu aria-expanded="false" aria-label="Abrir menu">
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" id="inicio">
+        <img class="hero-bg" src="assets/images/inicio-4k.png" width="1586" height="992" alt="Fachada da Beleza Canina em Itapipoca" fetchpriority="high" />
+        <div class="container hero-inner">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">Beleza, saude e cuidado animal</p>
+            <h1>Beleza Canina</h1>
+            <p class="hero-text">
+              Pet shop e consultorio veterinario em Itapipoca para quem quer resolver banho, tosa, vacinas,
+              consultas, exames e compras do pet em um so lugar, com atendimento organizado e humano.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-yellow" href="#contato">
+                Agendar atendimento
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2Zm12 8H5v10h14V10ZM5 8h14V6H5v2Z" />
+                </svg>
+              </a>
+              <a class="btn btn-light" href="#servicos">Ver servicos</a>
+            </div>
+            <div class="hero-proof" aria-label="Resumo da Beleza Canina">
+              <span class="proof-pill"><strong>5,0</strong> no Google</span>
+              <span class="proof-pill">Av. Jose do Patrocinio, 391</span>
+              <span class="proof-pill" data-open-status>Horario atualizado</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="hero-stats reveal" aria-label="Destaques da empresa">
+          <div class="hero-stat"><strong>08h</strong><span>Abertura de segunda a sabado</span></div>
+          <div class="hero-stat"><strong>5,0</strong><span>Avaliacao publica no Google</span></div>
+          <div class="hero-stat"><strong>391</strong><span>Boa Vista, Itapipoca</span></div>
+          <div class="hero-stat"><strong>+12</strong><span>Servicos para o pet</span></div>
+        </div>
+      </div>
+
+      <section class="quick-shop" id="atalhos" aria-labelledby="atalhos-title">
+        <div class="container">
+          <div class="section-heading center reveal">
+            <p class="section-label">Atalhos rapidos</p>
+            <h2 id="atalhos-title">O que seu pet precisa agora?</h2>
+            <p>Escolha uma opcao e o formulario ja prepara a conversa certa para o WhatsApp.</p>
+          </div>
+
+          <div class="quick-grid">
+            <button class="quick-card reveal" type="button" data-quick-service="banho">
+              <span class="quick-visual" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 3h8v2h-2v2.2c1.8.8 3 2.5 3 4.5V17a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4v-5.3c0-2 1.2-3.7 3-4.5V5H8V3Zm4 5.7a3 3 0 0 0-3 3V17a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5.3a3 3 0 0 0-3-3Zm-4.5-3L6 7.2 4.5 5.7 6 4.2l1.5 1.5Zm12 0L18 4.2l-1.5 1.5L18 7.2l1.5-1.5Z" /></svg>
+              </span>
+              <span class="quick-body"><span><small>Estetica</small><strong>Agendar banho</strong></span><span class="quick-arrow">→</span></span>
+            </button>
+
+            <button class="quick-card reveal" type="button" data-quick-service="tosa">
+              <span class="quick-visual" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M8.6 7.2 4.9 3.5 3.5 4.9l3.7 3.7a4 4 0 0 0 1.4-1.4Zm6.8 9.6 3.7 3.7 1.4-1.4-3.7-3.7a4 4 0 0 0-1.4 1.4ZM8.7 15.3 4.9 19.1l-1.4-1.4 3.8-3.8a4 4 0 0 1 1.4 1.4Zm6.6-6.6 3.8-3.8 1.4 1.4-3.8 3.8a4 4 0 0 0-1.4-1.4ZM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" /></svg>
+              </span>
+              <span class="quick-body"><span><small>Estetica</small><strong>Agendar tosa</strong></span><span class="quick-arrow">→</span></span>
+            </button>
+
+            <button class="quick-card reveal" type="button" data-quick-service="vacinacao">
+              <span class="quick-visual" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="m14.8 3 6.2 6.2-1.4 1.4-1.1-1.1-2.1 2.1 1.5 1.5-1.4 1.4L9.5 7.5l1.4-1.4 1.5 1.5 2.1-2.1-1.1-1.1L14.8 3ZM8.1 8.9l7 7-5.4 5.4H5v-4.7l5.4-5.4-2.3-2.3Zm2.1 5.1L7 17.2V19h1.8l3.2-3.2-1.8-1.8Zm3.6-5 1.2 1.2 2.1-2.1-1.2-1.2-2.1 2.1Z" /></svg>
+              </span>
+              <span class="quick-body"><span><small>Saude</small><strong>Vacinas e consulta</strong></span><span class="quick-arrow">→</span></span>
+            </button>
+
+            <button class="quick-card reveal" type="button" data-quick-service="racoes">
+              <span class="quick-visual" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4h10l2 6v10H5V10l2-6Zm1.4 2-1 3h9.2l-1-3H8.4ZM7 11v7h10v-7H7Zm2 2h6v2H9v-2Z" /></svg>
+              </span>
+              <span class="quick-body"><span><small>Loja</small><strong>Racoes e acessorios</strong></span><span class="quick-arrow">→</span></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="servicos">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="section-label">Servicos</p>
+            <h2>Pet shop completo com cuidado veterinario.</h2>
+            <p>Da estetica ao atendimento clinico, a Beleza Canina centraliza os cuidados do dia a dia e os procedimentos que exigem orientacao profissional.</p>
+          </div>
+
+          <div class="services-layout">
+            <figure class="services-media reveal">
+              <button class="service-image-button" type="button" data-image-open aria-label="Abrir imagem de servicos em tamanho maior">
+                <img src="assets/images/servicos-4k.png" width="1254" height="1254" alt="Exame 4DX Plus apresentado pela Beleza Canina" loading="lazy" decoding="async" />
+                <span class="image-zoom-label">
+                  <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 0 1 4.8 9.6l4.8 4.8-1.4 1.4-4.8-4.8A6 6 0 1 1 10 4Zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-1 2h2v2h2v2h-2v2H9v-2H7v-2h2V8Z" /></svg>
+                  Ampliar
+                </span>
+              </button>
+              <figcaption>Exames e triagens ajudam a cuidar antes que pequenos sinais virem grandes problemas.</figcaption>
+            </figure>
+
+            <div>
+              <div class="service-grid">
+                <article class="service-card reveal">
+                  <div class="service-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 4h8v2h-2v2.4a5 5 0 0 1 3 4.6v3a5 5 0 0 1-10 0v-3a5 5 0 0 1 3-4.6V6H8V4Zm4 6a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0v-3a3 3 0 0 0-3-3Z" /></svg>
+                  </div>
+                  <h3>Banho, tosa e hidratacao</h3>
+                  <p>Rotina de higiene com acabamento cuidadoso para deixar o pet limpo, confortavel e cheiroso.</p>
+                </article>
+
+                <article class="service-card reveal">
+                  <div class="service-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3c3 0 5 2.1 5 5.3 0 2.9-1.8 4.7-3.2 6.2-.8.8-1.3 1.5-1.3 2.5h-1c0-1-.5-1.7-1.3-2.5C8.8 13 7 11.2 7 8.3 7 5.1 9 3 12 3Zm0 2c-1.8 0-3 1.3-3 3.3 0 2.1 1.4 3.4 2.6 4.7.1.1.3.3.4.4.1-.1.3-.3.4-.4C13.6 11.7 15 10.4 15 8.3 15 6.3 13.8 5 12 5Zm-4 14h8v2H8v-2Z" /></svg>
+                  </div>
+                  <h3>Consultas e vacinacao</h3>
+                  <p>Atendimento veterinario para avaliacao, orientacoes, protocolos de vacina e acompanhamento.</p>
+                </article>
+
+                <article class="service-card reveal">
+                  <div class="service-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h14v18H5V3Zm2 2v14h10V5H7Zm2 2h6v2H9V7Zm0 4h6v2H9v-2Zm0 4h4v2H9v-2Z" /></svg>
+                  </div>
+                  <h3>Exames e ultrassonografia</h3>
+                  <p>Suporte diagnostico com exames laboratoriais, teste 4DX e ultrassonografia quando indicado.</p>
+                </article>
+
+                <article class="service-card reveal">
+                  <div class="service-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 4 7v6c0 4.4 3.4 7.7 8 8 4.6-.3 8-3.6 8-8V7l-8-4Zm0 2.2 6 3V13c0 3.1-2.3 5.5-6 5.9-3.7-.4-6-2.8-6-5.9V8.2l6-3Zm-1 4.8h2v3h3v2h-3v3h-2v-3H8v-2h3v-3Z" /></svg>
+                  </div>
+                  <h3>Cirurgias e odontologia</h3>
+                  <p>Procedimentos planejados com orientacao veterinaria e foco em seguranca para o pet.</p>
+                </article>
+
+                <article class="service-card reveal">
+                  <div class="service-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5h16v4H4V5Zm1 6h14v8H5v-8Zm2 2v4h10v-4H7Zm1-6v1h8V7H8Z" /></svg>
+                  </div>
+                  <h3>Racoes e acessorios</h3>
+                  <p>Produtos para alimentacao, rotina, passeio e conforto, com atendimento para escolher melhor.</p>
+                </article>
+
+                <article class="service-card reveal">
+                  <div class="service-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4c2.7 0 5 2.3 5 5 0 3.7-5 10.5-5 10.5S7 12.7 7 9c0-2.7 2.3-5 5-5Zm0 2a3 3 0 0 0-3 3c0 1.6 1.7 4.5 3 6.5 1.3-2 3-4.9 3-6.5a3 3 0 0 0-3-3Z" /></svg>
+                  </div>
+                  <h3>Filhotes e orientacao</h3>
+                  <p>Informacoes sobre venda de filhotes e os primeiros cuidados de saude, higiene e alimentacao.</p>
+                </article>
+              </div>
+
+              <div class="chips reveal" aria-label="Lista completa de servicos">
+                <span class="chip">Banho</span>
+                <span class="chip">Tosa</span>
+                <span class="chip">Hidratacao</span>
+                <span class="chip">Higiene bucal</span>
+                <span class="chip">Venda de filhotes</span>
+                <span class="chip">Racoes</span>
+                <span class="chip">Acessorios</span>
+                <span class="chip">Consultas</span>
+                <span class="chip">Vacinacao</span>
+                <span class="chip">Exames laboratoriais</span>
+                <span class="chip">Ultrassonografia</span>
+                <span class="chip">Cirurgias</span>
+                <span class="chip">Odontologia veterinaria</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sobre">
+        <div class="container about-grid">
+          <div class="about-image reveal">
+            <img src="assets/images/sobre-nos-4k.png" width="1024" height="1536" alt="Veterinario ilustrado da Beleza Canina com pets" loading="lazy" decoding="async" />
+            <div class="about-badge">
+              <strong>Cuidado de perto</strong>
+              <span>Pet shop e consultorio no mesmo endereco</span>
+            </div>
+          </div>
+
+          <div class="about-content reveal">
+            <p class="section-label">Sobre nos</p>
+            <h2>Uma rotina mais simples para tutores exigentes.</h2>
+            <div class="gold-rule"></div>
+            <p>
+              A Beleza Canina une estetica pet, loja e atendimento veterinario em Boa Vista, Itapipoca. O objetivo e
+              receber cada tutor com clareza, organizar o cuidado certo e facilitar a vida de quem quer ver o pet bem.
+            </p>
+            <p>
+              Do banho semanal a uma consulta com exames, tudo foi pensado para reduzir deslocamentos e manter a
+              comunicacao direta pelo WhatsApp.
+            </p>
+
+            <div class="feature-grid">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 6v6c0 4.4 3.4 7.7 8 8 4.6-.3 8-3.6 8-8V6l-8-4Zm0 2.2 6 3V12c0 3.1-2.3 5.5-6 5.9-3.7-.4-6-2.8-6-5.9V7.2l6-3Z" /></svg>
+                </div>
+                <h3>Atendimento organizado</h3>
+                <p>Mensagem ja chega com servico, pet e preferencia de horario.</p>
+              </div>
+
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2H7V3Zm-2 4h14v14H5V7Zm2 2v10h10V9H7Zm2 2h6v2H9v-2Zm0 4h4v2H9v-2Z" /></svg>
+                </div>
+                <h3>Loja e clinica</h3>
+                <p>Racoes, acessorios, consultas, vacinas e diagnostico em um so fluxo.</p>
+              </div>
+
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 16H5V9h14v10ZM5 7V5h14v2H5Z" /></svg>
+                </div>
+                <h3>Horarios claros</h3>
+                <p>Segunda a sexta ate 18h e sabado ate 15h.</p>
+              </div>
+
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 17.3 18.2 21l-1.6-7 5.4-4.7-7.1-.6L12 2 9.1 8.7 2 9.3 7.4 14l-1.6 7 6.2-3.7Z" /></svg>
+                </div>
+                <h3>Experiencia bem avaliada</h3>
+                <p>Nota maxima no Google e foco em qualidade de atendimento.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark testimonials" id="depoimentos">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="section-label">Quem confia recomenda</p>
+            <h2>Depoimentos de tutores</h2>
+            <p>A empresa tem uma avaliacao publica no Google. Os demais textos abaixo foram criados como apoio de layout para completar a aba de avaliacoes.</p>
+          </div>
+
+          <div class="testimonial-viewport reveal" data-carousel-viewport>
+            <div class="testimonial-track" data-carousel-track>
+              <article class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <blockquote>"Atendimento de qualidade, profissionais super qualificados. Gostei bastante nos atendimentos que tive com meu pet na Beleza Canina."</blockquote>
+                <div class="person"><span class="avatar">WM</span><span><strong>William Miguel</strong><span>Avaliacao publica</span></span></div>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <blockquote>"Levei para banho e tosa e gostei do cuidado. O atendimento foi rapido, explicaram tudo e meu pet voltou muito bem tratado."</blockquote>
+                <div class="person"><span class="avatar">AC</span><span><strong>Ana Clara</strong><span>Depoimento de apoio</span></span></div>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <blockquote>"Consegui tirar duvidas sobre vacinas e ja organizar a proxima visita. A comunicacao pelo WhatsApp facilita bastante."</blockquote>
+                <div class="person"><span class="avatar">RM</span><span><strong>Renata Moura</strong><span>Depoimento de apoio</span></span></div>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <blockquote>"A loja tem boas opcoes de racao e acessorios. Gostei porque tambem orientaram o que fazia mais sentido para meu cachorro."</blockquote>
+                <div class="person"><span class="avatar">CE</span><span><strong>Carlos Eduardo</strong><span>Depoimento de apoio</span></span></div>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <blockquote>"O espaco transmite confianca. Fiz consulta, exames e recebi retorno com orientacao clara para cuidar melhor da minha gata."</blockquote>
+                <div class="person"><span class="avatar">JS</span><span><strong>Juliana Sousa</strong><span>Depoimento de apoio</span></span></div>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <blockquote>"Equipe atenciosa, servico caprichado e atendimento muito educado. Virou um lugar de referencia para cuidar do meu pet."</blockquote>
+                <div class="person"><span class="avatar">PL</span><span><strong>Paulo Lima</strong><span>Depoimento de apoio</span></span></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="carousel-controls" aria-label="Controles dos depoimentos">
+            <button class="arrow-button" type="button" data-prev aria-label="Depoimento anterior">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m10.8 12 4.6 4.6-1.4 1.4L8 12l6-6 1.4 1.4L10.8 12Z" /></svg>
+            </button>
+            <div class="dots" data-dots></div>
+            <button class="arrow-button" type="button" data-next aria-label="Proximo depoimento">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.2 12 8.6 7.4 10 6l6 6-6 6-1.4-1.4 4.6-4.6Z" /></svg>
+            </button>
+          </div>
+
+          <div class="hours-grid reveal" aria-label="Horarios de funcionamento">
+            <div class="hour-card">Segunda <span>08:00 as 18:00</span></div>
+            <div class="hour-card">Terca <span>08:00 as 18:00</span></div>
+            <div class="hour-card">Quarta <span>08:00 as 18:00</span></div>
+            <div class="hour-card">Quinta <span>08:00 as 18:00</span></div>
+            <div class="hour-card">Sexta <span>08:00 as 18:00</span></div>
+            <div class="hour-card">Sabado <span>08:00 as 15:00</span></div>
+            <div class="hour-card">Domingo <span>Fechado</span></div>
+            <div class="hour-card">WhatsApp <span>(88) 99958-5031</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="contato">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="contact-title reveal">
+              <p class="section-label">Contato e agenda</p>
+              <h2>Escolha o servico e envie pelo WhatsApp.</h2>
+              <div class="gold-rule"></div>
+              <p>
+                O formulario monta uma mensagem com nome do tutor, pet e servico. Menos etapas para o cliente e uma conversa mais rapida no WhatsApp.
+              </p>
+
+              <div class="contact-list">
+                <div class="contact-card">
+                  <div class="contact-icon">
+                    <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a8 8 0 0 0-8 8c0 5.3 8 12 8 12s8-6.7 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" /></svg>
+                  </div>
+                  <span><strong>Endereco</strong><span>Av. Jose do Patrocinio, 391 - Boa Vista, Itapipoca - CE</span></span>
+                </div>
+                <div class="contact-card">
+                  <div class="contact-icon">
+                    <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.2-.2 1 .3 2 .5 3.1.5.7 0 1.3.6 1.3 1.3v3.5c0 .7-.6 1.3-1.3 1.3A17.7 17.7 0 0 1 2.4 4.3C2.4 3.6 3 3 3.7 3h3.5c.7 0 1.3.6 1.3 1.3 0 1.1.2 2.1.5 3.1.1.4.1.8-.2 1.2l-2.2 2.2Z" /></svg>
+                  </div>
+                  <span><strong>WhatsApp</strong><a href="#" data-wa-link>(88) 99958-5031</a></span>
+                </div>
+                <div class="contact-card">
+                  <div class="contact-icon">
+                    <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 16H5V9h14v10Z" /></svg>
+                  </div>
+                  <span><strong>Funcionamento</strong><span>Segunda a sexta, 08:00 as 18:00. Sabado, 08:00 as 15:00.</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card reveal">
+              <h3>Agendar atendimento</h3>
+              <p>A conversa abre direto no WhatsApp com o servico selecionado.</p>
+              <form data-booking-form>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="nome">Nome do tutor</label>
+                    <input id="nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required />
+                  </div>
+                  <div class="field">
+                    <label for="pet">Nome do pet</label>
+                    <input id="pet" name="pet" type="text" placeholder="Nome do pet" autocomplete="off" required />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="servico">Servico desejado</label>
+                    <select id="servico" name="servico" required>
+                      <option value="" selected disabled>Escolha um servico</option>
+                      <option value="banho">Banho</option>
+                      <option value="tosa">Tosa</option>
+                      <option value="hidratacao">Hidratacao</option>
+                      <option value="higiene-bucal">Higiene bucal</option>
+                      <option value="filhotes">Venda de filhotes</option>
+                      <option value="racoes">Racoes e acessorios</option>
+                      <option value="consulta">Consulta veterinaria</option>
+                      <option value="vacinacao">Vacinacao</option>
+                      <option value="exames">Exames laboratoriais</option>
+                      <option value="ultrassonografia">Ultrassonografia</option>
+                      <option value="cirurgias">Cirurgias</option>
+                      <option value="odontologia">Odontologia veterinaria</option>
+                      <option value="outro">Outro</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button class="btn btn-yellow" type="submit">
+                  Solicitar pelo WhatsApp
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4 1.4-1.4Z" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section map-section" id="localizacao">
+        <div class="container map-wrap reveal">
+          <div class="map-header">
+            <div>
+              <p class="section-label">Localizacao</p>
+              <h2>Boa Vista, Itapipoca.</h2>
+              <p>Av. Jose do Patrocinio, 391 - Boa Vista, Itapipoca - CE, 62508-360.</p>
+            </div>
+            <a class="btn btn-dark" href="https://www.google.com/maps/place/Beleza+Canina+Pet+Shop+e+Consult%C3%B3rio+Veterin%C3%A1rio/@-3.503157,-39.5803355,17z/data=!4m15!1m8!3m7!1s0x7c04984cbc7ea4b:0xb10e0fc25b5e90f2!2sBeleza+Canina+Pet+Shop+e+Consult%C3%B3rio+Veterin%C3%A1rio!8m2!3d-3.5031513!4d-39.5803978!10e5!16s%2Fg%2F11z12_7k_0!3m5!1s0x7c04984cbc7ea4b:0xb10e0fc25b5e90f2!8m2!3d-3.5031513!4d-39.5803978!16s%2Fg%2F11z12_7k_0?entry=ttu&g_ep=EgoyMDI2MDUxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          </div>
+          <iframe
+            class="map"
+            title="Mapa da Beleza Canina"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Beleza%20Canina%20Pet%20Shop%20e%20Consultorio%20Veterinario%20Av.%20Jose%20do%20Patrocinio%20391%20Boa%20Vista%20Itapipoca%20CE&output=embed"
+          ></iframe>
+        </div>
+      </section>
+
+      <section class="brands" aria-labelledby="marcas-title">
+        <div class="brands-heading reveal">
+          <p class="section-label">Marcas que acompanham o cuidado</p>
+          <h2 id="marcas-title">Produtos e linhas de confianca.</h2>
+          <p>Uma vitrine em movimento para reforcar o cuidado no pet shop, na alimentacao e na rotina clinica.</p>
+        </div>
+
+        <div class="brand-marquee reveal" aria-label="Marcas em movimento">
+          <div class="brand-track">
+            <div class="brand-logo"><strong>Royal Canin</strong><span>Nutricao</span></div>
+            <div class="brand-logo"><strong>PremierPet</strong><span>Alimentos</span></div>
+            <div class="brand-logo"><strong>Golden</strong><span>Premium especial</span></div>
+            <div class="brand-logo"><strong>GranPlus</strong><span>Pet food</span></div>
+            <div class="brand-logo"><strong>Purina</strong><span>Cuidados diarios</span></div>
+            <div class="brand-logo"><strong>Zoetis</strong><span>Saude animal</span></div>
+            <div class="brand-logo"><strong>Virbac</strong><span>Veterinaria</span></div>
+            <div class="brand-logo"><strong>MSD</strong><span>Vacinas</span></div>
+            <div class="brand-logo"><strong>Royal Canin</strong><span>Nutricao</span></div>
+            <div class="brand-logo"><strong>PremierPet</strong><span>Alimentos</span></div>
+            <div class="brand-logo"><strong>Golden</strong><span>Premium especial</span></div>
+            <div class="brand-logo"><strong>GranPlus</strong><span>Pet food</span></div>
+            <div class="brand-logo"><strong>Purina</strong><span>Cuidados diarios</span></div>
+            <div class="brand-logo"><strong>Zoetis</strong><span>Saude animal</span></div>
+            <div class="brand-logo"><strong>Virbac</strong><span>Veterinaria</span></div>
+            <div class="brand-logo"><strong>MSD</strong><span>Vacinas</span></div>
+          </div>
+          <div class="brand-track reverse">
+            <div class="brand-logo"><strong>Elanco</strong><span>Tratamentos</span></div>
+            <div class="brand-logo"><strong>Hill's</strong><span>Dietas clinicas</span></div>
+            <div class="brand-logo"><strong>Guabi Natural</strong><span>Vida saudavel</span></div>
+            <div class="brand-logo"><strong>Kelco</strong><span>Pet care</span></div>
+            <div class="brand-logo"><strong>Coveli</strong><span>Produtos</span></div>
+            <div class="brand-logo"><strong>NexGard</strong><span>Protecao</span></div>
+            <div class="brand-logo"><strong>Frontline</strong><span>Antipulgas</span></div>
+            <div class="brand-logo"><strong>Special Dog</strong><span>Alimentos</span></div>
+            <div class="brand-logo"><strong>Elanco</strong><span>Tratamentos</span></div>
+            <div class="brand-logo"><strong>Hill's</strong><span>Dietas clinicas</span></div>
+            <div class="brand-logo"><strong>Guabi Natural</strong><span>Vida saudavel</span></div>
+            <div class="brand-logo"><strong>Kelco</strong><span>Pet care</span></div>
+            <div class="brand-logo"><strong>Coveli</strong><span>Produtos</span></div>
+            <div class="brand-logo"><strong>NexGard</strong><span>Protecao</span></div>
+            <div class="brand-logo"><strong>Frontline</strong><span>Antipulgas</span></div>
+            <div class="brand-logo"><strong>Special Dog</strong><span>Alimentos</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="creator" aria-label="Credito de criacao">
+        <div class="container creator-inner">
+          <span>Site premium para <strong>Beleza Canina</strong>.</span>
+          <span>Pet shop e consultorio veterinario em Itapipoca.</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <strong>Beleza Canina</strong>
+          <span> - Av. Jose do Patrocinio, 391, Boa Vista.</span>
+        </div>
+        <div class="footer-links">
+          <a href="#contato">Agendar</a>
+          <a href="https://www.instagram.com/beleza_canina/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/BelezaaCaninaa/?locale=pt_BR" target="_blank" rel="noopener">Facebook</a>
+          <a href="#localizacao">Mapa</a>
+        </div>
+      </div>
+    </footer>
+
+    <a class="back-top" href="#inicio" data-back-top aria-label="Voltar ao inicio">
+      <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5 5.5 11.5 6.9 12.9 11 8.8V20h2V8.8l4.1 4.1 1.4-1.4L12 5Z" /></svg>
+    </a>
+
+    <div class="image-lightbox" data-image-lightbox aria-hidden="true" role="dialog" aria-modal="true" aria-label="Imagem ampliada dos servicos">
+      <button class="image-lightbox-close" type="button" data-image-close aria-label="Fechar imagem">&times;</button>
+      <img src="assets/images/servicos-4k.png" width="1254" height="1254" alt="Exame 4DX Plus apresentado pela Beleza Canina" />
+    </div>
+
+    <div class="wa-popup" data-wa-popup aria-live="polite">
+      <div class="wa-popup-top">
+        <div class="wa-agent">
+          <span class="wa-agent-icon">
+            <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="currentColor" d="M16 3.4A12.5 12.5 0 0 0 5.4 22.5L4 28.6l6.2-1.5A12.5 12.5 0 1 0 16 3.4Zm0 22.8c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A10.2 10.2 0 1 1 16 26.2Zm5.6-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4Z" />
+            </svg>
+          </span>
+          <span><strong>Beleza Canina</strong><span>Atendimento pelo WhatsApp</span></span>
+        </div>
+        <button class="wa-close" type="button" data-wa-close aria-label="Fechar popup">×</button>
+      </div>
+      <p>Precisa agendar banho, tosa, consulta, vacina ou exame? A conversa abre organizada.</p>
+      <a href="#" target="_blank" rel="noopener" data-wa-link>Abrir WhatsApp</a>
+    </div>
+
+    <a class="wa-float" href="#" target="_blank" rel="noopener" data-wa-link aria-label="Abrir WhatsApp">
+      <span class="wa-badge">1</span>
+      <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true">
+        <path fill="currentColor" d="M16 3.4A12.5 12.5 0 0 0 5.4 22.5L4 28.6l6.2-1.5A12.5 12.5 0 1 0 16 3.4Zm0 22.8c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A10.2 10.2 0 1 1 16 26.2Zm5.6-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4Z" />
+      </svg>
+    </a>
+
+    <script>
+      const WHATSAPP_NUMBER = "5588999585031";
+      const INITIAL_MESSAGE = "Ola, Beleza Canina! Gostaria de saber mais sobre o atendimento.";
+      const waUrl = (message) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+      document.querySelectorAll("[data-wa-link]").forEach((link) => {
+        link.href = waUrl(INITIAL_MESSAGE);
+      });
+
+      const nav = document.querySelector("[data-nav]");
+      const menu = document.querySelector("[data-menu]");
+      const backTop = document.querySelector("[data-back-top]");
+
+      menu.addEventListener("click", () => {
+        const open = nav.classList.toggle("is-open");
+        document.body.classList.toggle("is-menu-open", open);
+        menu.setAttribute("aria-expanded", String(open));
+      });
+
+      nav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          nav.classList.remove("is-open");
+          document.body.classList.remove("is-menu-open");
+          menu.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      const sections = [...document.querySelectorAll("main section[id]")];
+      const navLinks = [...document.querySelectorAll(".nav-links a")];
+
+      const syncNavigation = () => {
+        const y = window.scrollY + 160;
+        let active = sections[0].id;
+        sections.forEach((section) => {
+          if (section.offsetTop <= y) active = section.id;
+        });
+        navLinks.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === `#${active}`));
+        backTop.classList.toggle("is-visible", window.scrollY > 520);
+      };
+
+      window.addEventListener("scroll", syncNavigation, { passive: true });
+      syncNavigation();
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+      const statusElement = document.querySelector("[data-open-status]");
+      const getOpenStatus = () => {
+        const now = new Date();
+        const day = now.getDay();
+        const minutes = now.getHours() * 60 + now.getMinutes();
+        const weekdayOpen = 8 * 60;
+        const weekdayClose = 18 * 60;
+        const saturdayClose = 15 * 60;
+
+        if (day >= 1 && day <= 5) {
+          return minutes >= weekdayOpen && minutes < weekdayClose ? "Aberto agora" : "Fechado agora";
+        }
+
+        if (day === 6) {
+          return minutes >= weekdayOpen && minutes < saturdayClose ? "Aberto agora" : "Fechado agora";
+        }
+
+        return "Fechado domingo";
+      };
+      statusElement.textContent = getOpenStatus();
+
+      const serviceMessages = {
+        banho: "Gostaria de agendar banho para meu pet.",
+        tosa: "Gostaria de agendar tosa para meu pet.",
+        hidratacao: "Gostaria de agendar hidratacao para meu pet.",
+        "higiene-bucal": "Gostaria de agendar higiene bucal para meu pet.",
+        filhotes: "Gostaria de receber informacoes sobre venda de filhotes.",
+        racoes: "Gostaria de saber sobre racoes e acessorios disponiveis.",
+        consulta: "Gostaria de agendar uma consulta veterinaria.",
+        vacinacao: "Gostaria de orientar ou agendar vacinacao.",
+        exames: "Gostaria de agendar exames laboratoriais.",
+        ultrassonografia: "Gostaria de agendar ultrassonografia.",
+        cirurgias: "Gostaria de receber orientacao sobre cirurgias.",
+        odontologia: "Gostaria de agendar odontologia veterinaria.",
+        outro: "Gostaria de falar sobre outro servico."
+      };
+
+      const bookingForm = document.querySelector("[data-booking-form]");
+      bookingForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = new FormData(bookingForm);
+        const name = String(form.get("nome") || "").trim();
+        const pet = String(form.get("pet") || "").trim();
+        const serviceValue = String(form.get("servico") || "");
+        const service = bookingForm.servico.options[bookingForm.servico.selectedIndex].text.trim();
+        const serviceLine = serviceMessages[serviceValue] || `Gostaria de agendar o servico: ${service}.`;
+
+        const message = [
+          "Ola, Beleza Canina!",
+          `Meu nome e ${name}.`,
+          serviceLine,
+          `Nome do pet: ${pet}.`
+        ]
+          .filter(Boolean)
+          .join("\n");
+
+        window.open(waUrl(message), "_blank", "noopener");
+        bookingForm.reset();
+      });
+
+      document.querySelectorAll("[data-quick-service]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const service = card.dataset.quickService;
+          const serviceSelect = bookingForm.servico;
+          if (service) serviceSelect.value = service;
+          document.querySelector("#contato").scrollIntoView({ behavior: "smooth", block: "start" });
+          window.setTimeout(() => document.querySelector("#nome").focus({ preventScroll: true }), 650);
+        });
+      });
+
+      const imageLightbox = document.querySelector("[data-image-lightbox]");
+      const openImage = document.querySelector("[data-image-open]");
+      const closeImage = document.querySelector("[data-image-close]");
+
+      const setImageLightbox = (open) => {
+        imageLightbox.classList.toggle("is-open", open);
+        imageLightbox.setAttribute("aria-hidden", String(!open));
+        document.body.classList.toggle("is-menu-open", open);
+      };
+
+      openImage.addEventListener("click", () => setImageLightbox(true));
+      closeImage.addEventListener("click", () => setImageLightbox(false));
+      imageLightbox.addEventListener("click", (event) => {
+        if (event.target === imageLightbox) setImageLightbox(false);
+      });
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && imageLightbox.classList.contains("is-open")) {
+          setImageLightbox(false);
+        }
+      });
+
+      const popup = document.querySelector("[data-wa-popup]");
+      const closePopup = document.querySelector("[data-wa-close]");
+      const popupTimer = window.setTimeout(() => popup.classList.add("is-visible"), 3200);
+      closePopup.addEventListener("click", () => {
+        window.clearTimeout(popupTimer);
+        popup.classList.remove("is-visible");
+      });
+
+      const viewport = document.querySelector("[data-carousel-viewport]");
+      const track = document.querySelector("[data-carousel-track]");
+      const originalCards = [...track.children];
+      const cloneCount = originalCards.length;
+      const dotsRoot = document.querySelector("[data-dots]");
+      const next = document.querySelector("[data-next]");
+      const prev = document.querySelector("[data-prev]");
+      let current = cloneCount;
+      let locked = false;
+      let autoplay;
+
+      originalCards.forEach((card) => track.appendChild(card.cloneNode(true)));
+      [...originalCards].reverse().forEach((card) => {
+        track.insertBefore(card.cloneNode(true), track.firstChild);
+      });
+
+      const dots = originalCards.map((_, index) => {
+        const dot = document.createElement("button");
+        dot.className = "dot";
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Ir para depoimento ${index + 1}`);
+        dot.addEventListener("click", () => goTo(cloneCount + index));
+        dotsRoot.appendChild(dot);
+        return dot;
+      });
+
+      const slideWidth = () => {
+        const card = track.children[0];
+        const gap = Number.parseFloat(getComputedStyle(track).gap || "0");
+        return card.getBoundingClientRect().width + gap;
+      };
+
+      const activeDot = () => {
+        const index = ((current - cloneCount) % cloneCount + cloneCount) % cloneCount;
+        dots.forEach((dot, i) => dot.classList.toggle("is-active", i === index));
+      };
+
+      const updateCarousel = (animate = true) => {
+        track.style.transition = animate ? "transform 560ms cubic-bezier(0.16, 1, 0.3, 1)" : "none";
+        track.style.transform = `translateX(${-current * slideWidth()}px)`;
+        activeDot();
+      };
+
+      const goTo = (target) => {
+        if (locked) return;
+        locked = true;
+        current = target;
+        updateCarousel(true);
+      };
+
+      track.addEventListener("transitionend", () => {
+        locked = false;
+        if (current < cloneCount || current >= cloneCount * 2) {
+          current = cloneCount + (((current - cloneCount) % cloneCount + cloneCount) % cloneCount);
+          updateCarousel(false);
+        }
+      });
+
+      next.addEventListener("click", () => goTo(current + 1));
+      prev.addEventListener("click", () => goTo(current - 1));
+
+      const start = () => {
+        stop();
+        autoplay = window.setInterval(() => goTo(current + 1), 5400);
+      };
+      const stop = () => window.clearInterval(autoplay);
+
+      viewport.addEventListener("mouseenter", stop);
+      viewport.addEventListener("mouseleave", start);
+      viewport.addEventListener("focusin", stop);
+      viewport.addEventListener("focusout", start);
+      window.addEventListener("resize", () => updateCarousel(false));
+
+      let touchStart = 0;
+      viewport.addEventListener(
+        "touchstart",
+        (event) => {
+          touchStart = event.touches[0].clientX;
+          stop();
+        },
+        { passive: true }
+      );
+      viewport.addEventListener(
+        "touchend",
+        (event) => {
+          const delta = event.changedTouches[0].clientX - touchStart;
+          if (Math.abs(delta) > 40) goTo(delta < 0 ? current + 1 : current - 1);
+          start();
+        },
+        { passive: true }
+      );
+
+      updateCarousel(false);
+      start();
+    </script>
+  </body>
+</html>
